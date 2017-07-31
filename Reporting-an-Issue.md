@@ -2,9 +2,14 @@
 
 ### When to create an issue
 
+* Your problem has not already been reported!
+
 * The packages are out of date
+
 * Upgrading a package fails
+
 * Booting after an update fails due to zfs init scripts
+
 * An upstream bug is causing a problem in Arch Linux
 
 ### How write an issue
