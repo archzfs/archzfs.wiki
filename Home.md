@@ -1,3 +1,21 @@
 Welcome to the archzfs wiki!
 
-Issue tracker uses the rust system for labels. See [CONTRIBUTING.md](https://github.com/rust-lang/rust/blob/master/CONTRIBUTING.md#issue-triage) in the Rust Github Repo.
+## Report an issue
+
+To report an issue with OpenZFS integration into Arch Linux, visit the [reporting page](https://github.com/archzfs/archzfs/wiki/Reporting-an-Issue)!
+
+## Building archzfs
+
+TBD
+
+## Using the archzfs repository
+
+TBD
+
+## Contribute to the project
+
+TBD
+
+## Using the test scripts
+
+TBD
