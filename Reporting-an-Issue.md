@@ -13,6 +13,7 @@
 1. Show steps that resulted in the problem
 1. If a bug in OpenZFS is causing a problem in Arch, provide the upstream github issue in the archzfs issue description.
 1. Be ready to provide more details
+   
    If the author of the issue does not respond to requests for more information, and no other users have reported similar problems, the issue will be closed.
 
 ## Labels
