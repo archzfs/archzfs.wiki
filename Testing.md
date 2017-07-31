@@ -1,3 +1,13 @@
+## Testing aparatus
+
+### On Pull Requests
+
+* TBD
+
+### Manually
+
+* TBD
+
 ## Prerequisites
 
 1. Setup libvirt
