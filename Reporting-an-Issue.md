@@ -24,15 +24,15 @@ The label design has been copied from the Rust project in Github.
 
 Labels begin with an alphabetical character indicating one of the following:
 
-* `C`: Code
+* `C` is for Code
 
   This issue indicates a change or problem with the build scripts
 
-* `E`: Experience 
+* `E` is for Experience 
 
   The level of experience with the project needed to complete the issue.
 
-* `P`: Priority
+* `P` is for Priority
 
   The priority of the issue within the project.
 
