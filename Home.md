@@ -33,14 +33,16 @@ You can install multiple of these groups side by side, but you can't mix git and
 
 ### Prerequisites
 1. Create a ssh-key for the aur (https://wiki.archlinux.org/index.php/Arch_User_Repository#Authentication)
-2. install [clean-chroot-manager](https://aur.archlinux.org/packages/clean-chroot-manager/)<sup>aur</sup>
-3. Clone this repository
+2. install [clean-chroot-manager](https://aur.archlinux.org/packages/clean-chroot-manager/)<sup>aur</sup> and pkgbuild-introspection
+3. Edit `~/.config/clean-chroot-manager.conf` and set `CHROOTPATH64` to a valid path (run `ccm64` to generate a basic config file)
+4. Clone this repository
 ```
 git clone --recursive https://github.com/archzfs/archzfs.git
 cd archzfs
 ```
-
+4. Edit `config.sh` and update at least `makepkg_nonpriv_user`
 ### Building
+
 To build any of the available zfs packages, you have to build the common packages first. 
 ```
 ./build.sh common update
