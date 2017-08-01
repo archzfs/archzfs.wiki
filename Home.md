@@ -4,6 +4,31 @@ Welcome to the archzfs wiki!
 
 To report an issue with OpenZFS integration into Arch Linux, visit the [reporting page](https://github.com/archzfs/archzfs/wiki/Reporting-an-Issue)!
 
+
+## Using the archzfs repository
+
+Add the following to the end of `/etc/pacman.conf`:
+```
+[archzfs]
+Server = http://archzfs.com/$repo/$arch
+```
+Both the database and the packages are signed, so you will have to add the key to pacman's trusted key list.
+```
+pacman-key -r 5E1ABF240EE7A126
+pacman-key --lsign-key 5E1ABF240EE7A126
+```
+Then update your pacman database.
+```
+pacman -Syy
+```
+You can now install zfs. The following package groups are available:
+- archzfs-linux
+- archzfs-linux-lts
+- archzfs-linux-git
+- archzfs-linux-lts-git
+
+You can install multiple of these groups side by side, but you can't mix git and non git versions.
+
 ## Building archzfs
 
 ### Prerequisites
@@ -27,10 +52,6 @@ You can now build modules for one of the available kernels (`std` for linux, `lt
 ./build.sh std make
 ```
 If everything worked, the build packages are now in `packages/<kernel>`
-
-## Using the archzfs repository
-
-TBD
 
 ## Contribute to the project
 
