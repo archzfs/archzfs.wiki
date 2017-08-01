@@ -14,12 +14,12 @@ Server = http://archzfs.com/$repo/$arch
 ```
 Both the database and the packages are signed, so you will have to add the key to pacman's trusted key list.
 ```
-pacman-key -r 5E1ABF240EE7A126
-pacman-key --lsign-key 5E1ABF240EE7A126
+# pacman-key -r 5E1ABF240EE7A126
+# pacman-key --lsign-key 5E1ABF240EE7A126
 ```
 Then update your pacman database.
 ```
-pacman -Syy
+# pacman -Syy
 ```
 You can now install zfs. The following package groups are available:
 - archzfs-linux
@@ -37,21 +37,21 @@ You can install multiple of these groups side by side, but you can't mix git and
 3. Edit `~/.config/clean-chroot-manager.conf` and set `CHROOTPATH64` to a valid path (run `ccm64` to generate a basic config file)
 4. Clone this repository
 ```
-git clone --recursive https://github.com/archzfs/archzfs.git
-cd archzfs
+$ git clone --recursive https://github.com/archzfs/archzfs.git
+$ cd archzfs
 ```
 4. Edit `config.sh` and update at least `makepkg_nonpriv_user`
 ### Building
 
 To build any of the available zfs packages, you have to build the common packages first. 
 ```
-./build.sh common update
-./build.sh common make
+# ./build.sh common update
+# ./build.sh common make
 ```
 You can now build modules for one of the available kernels (`std` for linux, `lts` for linux-lts and `hardened` for linux-hardened)
 ```
-./build.sh std update
-./build.sh std make
+# ./build.sh std update
+# ./build.sh std make
 ```
 If everything worked, the build packages are now in `packages/<kernel>`
 
