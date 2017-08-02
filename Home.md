@@ -12,6 +12,8 @@ This repository is not endorsed by the Arch Developers and is referred to as an 
 
 The archzfs repository includes the following package groups that target a particular kernel.
 
+You can install multiple of these groups side by side, but you can't mix git and non git versions.
+
 * **archzfs-linux**
 
   The default kernel for Arch Linux and latest stable OpenZFS. Use this if you are concerned about ZFS stability.
@@ -58,13 +60,7 @@ Then update your pacman database.
 ```
 # pacman -Syy
 ```
-You can now install zfs. The following package groups are available:
-- archzfs-linux
-- archzfs-linux-lts
-- archzfs-linux-git
-- archzfs-linux-lts-git
-
-You can install multiple of these groups side by side, but you can't mix git and non git versions.
+You can now install zfs.
 
 ## Building archzfs
 
