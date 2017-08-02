@@ -84,6 +84,8 @@ To build any of the available zfs packages, you have to build the common package
 ```
 # ./build.sh common update
 # ./build.sh common make
+# ./build.sh common-git update
+# ./build.sh common-git make
 ```
 You can now build modules for one of the available kernels (`std` for linux, `lts` for linux-lts and `hardened` for linux-hardened)
 ```
