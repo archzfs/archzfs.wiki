@@ -8,7 +8,7 @@ To report an issue with OpenZFS integration into Arch Linux, visit the [reportin
 
 This repository is not endorsed by the Arch Developers and is referred to as an "[unofficial](https://wiki.archlinux.org/index.php/unofficial_user_repositories)" repository for Arch Linux.
 
-### Included packages
+### Included package groups
 
 The archzfs repository includes the following package groups that target a particular kernel.
 
