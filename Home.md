@@ -12,7 +12,7 @@ This repository is not endorsed by the Arch Developers and is referred to as an 
 
 The archzfs repository includes the following package groups that target a particular kernel.
 
-* *archzfs-linux*
+* **archzfs-linux**
 
   The default kernel for Arch Linux and latest stable OpenZFS. Use this if you are concerned about ZFS stability.
 
@@ -22,7 +22,7 @@ The archzfs repository includes the following package groups that target a parti
 
   Some users just wait for a new stable OpenZFS version. It is possible to tell pacman to ignore updates to the linux package in `/etc/pacman.conf` and keep the system up-to-date, minus the kernel. Other users don't like having a system that is not completely up-to-date. The archzfs project has packages for users of all types!
 
-* *archzfs-linux-git*
+* **archzfs-linux-git**
 
   The for Arch Linux with OpenZFS being built from the latest git commit for ZFS and SPL. Use this if feature is required from OpenZFS that is not included in the latest stable release of OpenZFS, or if the current stable OpenZFS version does not support the Linux version that is in core.
 
