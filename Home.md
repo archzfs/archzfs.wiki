@@ -79,7 +79,6 @@ $ cd archzfs
 ```
 4. Edit `config.sh` and update at least `makepkg_nonpriv_user`
 ### Building
-
 To build any of the available zfs packages, you have to build the common packages first. 
 ```
 # ./build.sh common update
@@ -87,11 +86,17 @@ To build any of the available zfs packages, you have to build the common package
 # ./build.sh common-git update
 # ./build.sh common-git make
 ```
-You can now build modules for one of the available kernels (`std` for linux, `lts` for linux-lts and `hardened` for linux-hardened)
+You can now build modules for one of the available kernels
 ```
 # ./build.sh std update
 # ./build.sh std make
 ```
+Available kernel configs:
+* **std**: default linux kernel
+* **lts**: linux-lts 
+* **hardened**: linux-hardened 
+* **dkms**: dkms packages
+
 If everything worked, the build packages are now in `packages/<kernel>`
 
 ## Contribute to the project
