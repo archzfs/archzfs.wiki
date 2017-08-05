@@ -38,8 +38,6 @@ You can install multiple of these groups side by side, but you can't mix git and
 
 * **archzfs-linux-hardened** and **archzfs-linux-hardened-git**
 
-  ***PENDING***
-
   Support for the linux-hardened kernel.
 
 * **archzfs-dkms** and **archzfs-dkms-git**
