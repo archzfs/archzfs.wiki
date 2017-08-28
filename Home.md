@@ -42,8 +42,6 @@ You can install multiple of these groups side by side, but you can't mix git and
 
 * **archzfs-linux-zen** and **archzfs-linux-zen-git**
 
-  ***PENDING***
-
   Support for the linux-zen kernel packages in extra. See https://github.com/zen-kernel/zen-kernel/issues/30 for provide features of the linux-zen kernel.
 
 * **archzfs-dkms** and **archzfs-dkms-git**
