@@ -97,6 +97,7 @@ Available kernel configs:
 * **std**: default linux kernel
 * **lts**: linux-lts 
 * **hardened**: linux-hardened 
+* **zen**: linux-zen
 * **dkms**: dkms packages
 
 If everything worked, the build packages are now in `packages/<kernel>`
