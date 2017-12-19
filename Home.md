@@ -100,6 +100,7 @@ Available kernel configs:
 * **lts**: linux-lts 
 * **hardened**: linux-hardened 
 * **zen**: linux-zen
+* **vfio**: linux-vfio
 * **dkms**: dkms packages
 
 If everything worked, the build packages are now in `packages/<kernel>`
