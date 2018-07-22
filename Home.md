@@ -61,8 +61,8 @@ Server = http://archzfs.com/$repo/$arch
 ```
 Both the database and the packages are signed, so you will have to add the key to pacman's trusted key list.
 ```
-# pacman-key -r 5E1ABF240EE7A126
-# pacman-key --lsign-key 5E1ABF240EE7A126
+# pacman-key -r F75D9D76
+# pacman-key --lsign-key F75D9D76
 ```
 Then update your pacman database.
 ```
