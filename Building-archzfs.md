@@ -8,12 +8,10 @@ $ cd archzfs
 ```
 4. Edit `config.sh` and update at least `makepkg_nonpriv_user`
 ## Building
-To build any of the available zfs packages, you have to build the common packages first. 
+To build any of the available zfs packages, you have to build the utils packages first. 
 ```
-# ./build.sh common update
-# ./build.sh common make
-# ./build.sh common-git update
-# ./build.sh common-git make
+# ./build.sh utils update make
+# ./build.sh utils make
 ```
 You can now build modules for one of the available kernels
 ```
@@ -29,3 +27,11 @@ Available kernel configs:
 * **dkms**: dkms packages
 
 If everything worked, the build packages are now in `packages/<kernel>`
+
+## Combining commands
+You can combine multiple calls of `build.sh`:
+```
+# ./build.sh utils std lts update make
+```
+This will create the PKGBUILDS and build the utils, linux and linux-lts package in one command.
+To build all available packages you can use `./build.sh all update make`
