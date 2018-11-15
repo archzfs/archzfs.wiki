@@ -70,6 +70,17 @@ Then update your pacman database.
 ```
 You can now install zfs.
 
+## Testing repository
+```
+[archzfs-testing]
+Server = http://archzfs.com/$repo/$arch
+```
+This testing repository auto builds packages once per day for the latest versions of all kernels.
+
+You can use this repository to help testing updated packages or if you don't want to wait for updates to the main repository. 
+
+These packages are untested though.
+
 ## Contribute to the project
 
 TBD
