@@ -57,7 +57,7 @@ You can install multiple of these groups side by side, but you can't mix git and
 Add the following to the end of `/etc/pacman.conf`:
 ```
 [archzfs]
-Server = http://archzfs.com/$repo/$arch
+Server = https://archzfs.com/$repo/$arch
 ```
 Both the database and the packages are signed, so you will have to add the key to pacman's trusted key list.
 ```
@@ -73,7 +73,7 @@ You can now install zfs.
 ## Testing repository
 ```
 [archzfs-testing]
-Server = http://archzfs.com/$repo/$arch
+Server = https://archzfs.com/$repo/$arch
 ```
 This testing repository auto builds packages once per day for the latest versions of all kernels.
 
