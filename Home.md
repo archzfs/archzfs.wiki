@@ -83,7 +83,7 @@ Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/x86_64
 |-----------------|--------|-----------|----------|----------------|
 | archzfs.com     | origin | IPv4      | yes      | FR: OVH        |
 | sum7.eu         |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
-| biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Project |
+| biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Projects |
 
 
 ## Testing repository
