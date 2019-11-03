@@ -65,10 +65,19 @@ Both the database and the packages are signed, so you will have to add the key t
 # pacman-key --lsign-key F75D9D76
 ```
 Then update your pacman database.
+
 ```
 # pacman -Syyu
 ```
 You can now install zfs.
+
+### Fullstack-Mirrors
+```
+[archzfs]
+Server = http://archzfs.com/$repo/x86_64
+Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/x86_64 # protocol: ipv6+ipv4 http(s) location: germany-hetzner
+Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/x86_64 # protocol: ipv6+ipv4 https location: germany - ip project
+```
 
 ## Testing repository
 ```
