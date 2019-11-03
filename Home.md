@@ -71,13 +71,20 @@ Then update your pacman database.
 ```
 You can now install zfs.
 
-### Fullstack-Mirrors
+### Mirrors
 ```
 [archzfs]
 Server = http://archzfs.com/$repo/x86_64
-Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/x86_64 # protocol: ipv6+ipv4 http(s) location: germany-hetzner
-Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/x86_64 # protocol: ipv6+ipv4 https location: germany - ip project
+Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/x86_64
+Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/x86_64
 ```
+
+| Name            |   Sync | Protocol  | TLS      | Location       |
+|-----------------|--------|-----------|----------|----------------|
+| archzfs.com     | origin | IPv4      | yes      | FR: OVH        |
+| sum7.eu         |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
+| biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Project |
+
 
 ## Testing repository
 ```
