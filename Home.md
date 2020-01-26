@@ -44,10 +44,6 @@ You can install multiple of these groups side by side, but you can't mix git and
 
   Support for the linux-zen kernel packages in extra. See https://github.com/zen-kernel/zen-kernel/issues/30 for provide features of the linux-zen kernel.
 
-* **archzfs-linux-vfio** and **archzfs-linux-vfio-git**
-
-  Support for the linux-vfio kernel packages from AUR. See https://aur.archlinux.org/packages/linux-vfio/ and 
-
 * **archzfs-dkms** and **archzfs-dkms-git**
 
   These packages support all kernels, but need to be automatically rebuilt on every kernel update on the users machine. This can increase the time it takes to update a system. Use this package if switching kernels often.
