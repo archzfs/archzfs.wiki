@@ -70,9 +70,9 @@ You can now install zfs.
 ### Mirrors
 ```
 [archzfs]
-Server = http://archzfs.com/$repo/x86_64
-Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/x86_64
-Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/x86_64
+Server = http://archzfs.com/$repo/$arch
+Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/$arch
+Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/$arch
 ```
 
 | Name            |   Sync | Protocol  | TLS      | Location       |
