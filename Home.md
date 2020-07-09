@@ -57,15 +57,21 @@ Server = https://archzfs.com/$repo/$arch
 ```
 Both the database and the packages are signed, so you will have to add the key to pacman's trusted key list.
 ```
-# pacman-key -r F75D9D76
-# pacman-key --lsign-key F75D9D76
+# pacman-key -r DDF7DB817396A49B2A2723F7403BD972F75D9D76
+# pacman-key --lsign-key DDF7DB817396A49B2A2723F7403BD972F75D9D76
 ```
 Then update your pacman database.
-
 ```
 # pacman -Syyu
 ```
 You can now install zfs.
+
+***
+
+Note: If the first step fails to import the key, download it from [http://archzfs.com/archzfs.gpg](http://archzfs.com/archzfs.gpg) and add it manually:
+```
+# pacman-key -a archzfs.gpg
+```
 
 ### Mirrors
 ```
