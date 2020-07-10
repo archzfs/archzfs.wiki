@@ -68,7 +68,7 @@ You can now install zfs.
 
 ***
 
-Note: If the first step fails to import the key, download it from [http://archzfs.com/archzfs.gpg](http://archzfs.com/archzfs.gpg) and add it manually:
+Note: If the first step fails to import the key, download it from [https://archzfs.com/archzfs.gpg](https://archzfs.com/archzfs.gpg) and add it manually:
 ```
 # pacman-key -a archzfs.gpg
 ```
