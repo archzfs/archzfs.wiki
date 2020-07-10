@@ -62,7 +62,7 @@ Both the database and the packages are signed, so you will have to add the key t
 ```
 Then update your pacman database.
 ```
-# pacman -Syyu
+# pacman -Syu
 ```
 You can now install zfs.
 
