@@ -79,13 +79,15 @@ Note: If the first step fails to import the key, download it from [https://archz
 Server = http://archzfs.com/$repo/$arch
 Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/$arch
 Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/$arch
+Server = https://mirror.in.themindsmaze.com/archzfs/$repo/$arch
 ```
 
 | Name            |   Sync | Protocol  | TLS      | Location       |
 |-----------------|--------|-----------|----------|----------------|
 | archzfs.com     | origin | IPv4      | yes      | FR: OVH        |
 | sum7.eu         |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
-| biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Projects |
+| biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Projects|
+| themindsmaze.com|  1-1.5h| IPv6 + v4 | required | IN: Linode     |
 
 
 ## Testing repository
