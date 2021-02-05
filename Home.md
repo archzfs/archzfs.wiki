@@ -80,6 +80,7 @@ Server = http://archzfs.com/$repo/$arch
 Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/$arch
 Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/$arch
 Server = https://mirror.in.themindsmaze.com/archzfs/$repo/$arch
+Server = https://zxcvfdsa.com/archzfs/$repo/$arch
 ```
 
 | Name            |   Sync | Protocol  | TLS      | Location       |
@@ -88,12 +89,13 @@ Server = https://mirror.in.themindsmaze.com/archzfs/$repo/$arch
 | sum7.eu         |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
 | biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Projects|
 | themindsmaze.com|  1-1.5h| IPv6 + v4 | required | IN: Linode     |
-
+| zxcvfdsa.com    |     1h | IPv6 + v4 | yes      | US: Linode     |
 
 ## Testing repository
 ```
 [archzfs-testing]
 Server = https://archzfs.com/$repo/$arch
+Server = https://zxcvfdsa.com/archzfs/$repo/$arch
 ```
 This testing repository auto builds packages once per day for the latest versions of all kernels.
 
