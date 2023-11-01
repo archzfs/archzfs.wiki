@@ -85,7 +85,7 @@ Server = https://zxcvfdsa.com/archzfs/$repo/$arch
 
 | Name            |   Sync | Protocol  | TLS      | Location       |
 |-----------------|--------|-----------|----------|----------------|
-| archzfs.com     | origin | IPv6 + v4 | required | FI: Hetzner    |
+| archzfs.com     | origin | IPv6 + v4 | yes      | FI: Hetzner    |
 | sum7.eu         |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
 | biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Projects|
 | themindsmaze.com|     1h | IPv6 + v4 | required | IN: Linode     |
