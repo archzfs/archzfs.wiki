@@ -81,6 +81,7 @@ Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/$arch
 Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/$arch
 Server = https://mirror.in.themindsmaze.com/archzfs/$repo/$arch
 Server = https://zxcvfdsa.com/archzfs/$repo/$arch
+Server = https://mirror.sunred.org/archzfs/$repo/$arch
 ```
 
 | Name            |   Sync | Protocol  | TLS      | Location       |
@@ -90,6 +91,7 @@ Server = https://zxcvfdsa.com/archzfs/$repo/$arch
 | biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Projects|
 | themindsmaze.com|     1h | IPv6 + v4 | required | IN: Linode     |
 | zxcvfdsa.com    |     1h | IPv6 + v4 | yes      | US: Linode     |
+| sunred.org      |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
 
 ## Testing repository
 ```
