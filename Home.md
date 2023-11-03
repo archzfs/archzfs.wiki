@@ -90,7 +90,7 @@ Server = https://mirror.sunred.org/archzfs/$repo/$arch
 | sum7.eu         |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
 | biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Projects|
 | themindsmaze.com|     1h | IPv6 + v4 | required | IN: Linode     |
-| zxcvfdsa.com    |     1h | IPv6 + v4 | yes      | US: Linode     |
+| zxcvfdsa.com    |     1h | IPv6 + v4 | required | US: Linode     |
 | sunred.org      |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
 
 ## Testing repository
