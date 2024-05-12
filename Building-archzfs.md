@@ -1,6 +1,6 @@
 ## Prerequisites
 1. install [clean-chroot-manager](https://aur.archlinux.org/packages/clean-chroot-manager/)<sup>aur</sup>
-2. Edit `~/.config/clean-chroot-manager.conf` and set `CHROOTPATH64` to a valid path (run `ccm64` to generate a basic config file)
+2. Edit `~/.config/clean-chroot-manager.conf` and set `CHROOTPATH64` to a valid path (run `ccm64 p` as root to generate a basic config file)
 3. Clone this repository
 ```
 $ git clone https://github.com/archzfs/archzfs.git
