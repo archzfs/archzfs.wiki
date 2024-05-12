@@ -6,7 +6,7 @@
 $ git clone https://github.com/archzfs/archzfs.git
 $ cd archzfs
 ```
-4. Edit `config.sh` and update at least `makepkg_nonpriv_user`
+4. Edit `conf.sh` and update at least `makepkg_nonpriv_user`
 ## Building
 To build any of the available zfs packages, you have to build the utils packages first. 
 ```
