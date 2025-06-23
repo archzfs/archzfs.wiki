@@ -1,18 +1,18 @@
-Welcome to the archzfs wiki!
+Welcome to the ArchZFS wiki!
 
-## Report an issue
+## Reporting an issue
 
-To report an issue with OpenZFS integration into Arch Linux, visit the [reporting page](https://github.com/archzfs/archzfs/wiki/Reporting-an-Issue)!
+To report an issue, please see these [instructions](https://github.com/archzfs/archzfs/wiki/Reporting-an-Issue).
 
-## The archzfs repository
+## The package repository
 
-This repository is not endorsed by the Arch Developers and is referred to as an "[unofficial](https://wiki.archlinux.org/index.php/unofficial_user_repositories)" repository for Arch Linux.
+This repository is **not** endorsed by either Arch Linux or OpenZFS projects. In Arch Linux terms, it is referred to as an “[unofficial user repository](https://wiki.archlinux.org/index.php/Unofficial_user_repositories)”.
 
 ### Included package groups
 
-The archzfs repository includes the following package groups that target a particular kernel.
+The ArchZFS repository includes the following package groups that target a particular kernel.
 
-You can install multiple of these groups side by side, but you can't mix git and non git versions.
+You can install multiple of these groups side by side, but you can't mix “git” and “non-git” versions.
 
 * **archzfs-linux**
 
@@ -26,6 +26,8 @@ You can install multiple of these groups side by side, but you can't mix git and
 
 * **archzfs-linux-git**
 
+  ***NOTICE***: These packages are currently not provided (summer 2025).
+
   The for Arch Linux with OpenZFS being built from the latest git commit for ZFS and SPL. Use this if feature is required from OpenZFS that is not included in the latest stable release of OpenZFS, or if the current stable OpenZFS version does not support the Linux version that is in core.
 
   ***WARNING***
@@ -34,74 +36,61 @@ You can install multiple of these groups side by side, but you can't mix git and
 
 * **archzfs-linux-lts** and **archzfs-linux-lts-git**
 
+  ***NOTICE***: The `-git` packages are currently not provided (summer 2025).
+
   Support for the lts Linux Kernel packages.
 
 * **archzfs-linux-hardened** and **archzfs-linux-hardened-git**
+
+  ***NOTICE***: The `-git` packages are currently not provided (summer 2025).
 
   Support for the linux-hardened kernel.
 
 * **archzfs-linux-zen** and **archzfs-linux-zen-git**
 
+  ***NOTICE***: The `-git` packages are currently not provided (summer 2025).
+
   Support for the linux-zen kernel packages in extra. See https://github.com/zen-kernel/zen-kernel/issues/30 for provide features of the linux-zen kernel.
 
 * **archzfs-dkms** and **archzfs-dkms-git**
 
+  ***NOTICE***: The `-git` packages are currently not provided (summer 2025).
+
   These packages support all kernels, but need to be automatically rebuilt on every kernel update on the users machine. This can increase the time it takes to update a system. Use this package if switching kernels often.
 
-### Using the archzfs repository
+## Using the repository
 
-Add the following to the end of `/etc/pacman.conf`:
-```
+### Without PGP verification
+
+The repository and the packages in it are PGP signed, but the signing system is still being developed and may be subject to change. Until this is finalized, one way to use the repo is with signature validation turned off.
+
+Add the following to `/etc/pacman.conf`:
+```ini
 [archzfs]
-Server = https://archzfs.com/$repo/$arch
+# TODO: Change this to `Required` once it's announced that the signing system is finalized.
+SigLevel = Never
+Server = https://github.com/archzfs/archzfs/releases/download/experimental
 ```
-Both the database and the packages are signed, so you will have to add the key to pacman's trusted key list.
-```
-# pacman-key -r DDF7DB817396A49B2A2723F7403BD972F75D9D76
-# pacman-key --lsign-key DDF7DB817396A49B2A2723F7403BD972F75D9D76
-```
-Then update your pacman database.
-```
-# pacman -Syu
-```
-You can now install zfs.
 
-***
+### With PGP verification
 
-Note: If the first step fails to import the key, download it from [https://archzfs.com/archzfs.gpg](https://archzfs.com/archzfs.gpg) and add it manually:
+Add the following to `/etc/pacman.conf`:
+```ini
+[archzfs]
+SigLevel = Required
+Server = https://github.com/archzfs/archzfs/releases/download/experimental
 ```
-# pacman-key -a archzfs.gpg
+
+Import the current ArchZFS signing key and sign it locally:
+```
+# pacman-key --init
+# pacman-key --recv-keys 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
+# pacman-key --lsign-key 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
 ```
 
 ### Mirrors
-```
-[archzfs]
-Server = http://archzfs.com/$repo/$arch
-Server = http://mirror.sum7.eu/archlinux/archzfs/$repo/$arch
-Server = http://mirror.sunred.org/archzfs/$repo/$arch
-Server = https://mirror.biocrafting.net/archlinux/archzfs/$repo/$arch
-Server = https://zxcvfdsa.com/archzfs/$repo/$arch
-```
 
-| Name            |   Sync | Protocol  | TLS      | Location       |
-|-----------------|--------|-----------|----------|----------------|
-| archzfs.com     | origin | IPv6 + v4 | yes      | FI: Hetzner    |
-| sum7.eu         |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
-| sunred.org      |     2h | IPv6 + v4 | yes      | DE: Hetzner    |
-| biocrafting.net |     1h | IPv6 + v4 | required | DE: IP-Projects|
-| zxcvfdsa.com    |     1h | IPv6 + v4 | required | US: Linode     |
-
-## Testing repository
-```
-[archzfs-testing]
-Server = https://archzfs.com/$repo/$arch
-Server = https://zxcvfdsa.com/archzfs/$repo/$arch
-```
-This testing repository auto builds packages once per day for the latest versions of all kernels.
-
-You can use this repository to help testing updated packages or if you don't want to wait for updates to the main repository. 
-
-These packages are untested though.
+Since GitHub is reasonably reliable and has extensive CDN on its own, currently no mirrors are provided or planned. If you still would like to host a mirror, please drop a message in the [discussions](https://github.com/orgs/archzfs/discussions).
 
 ## Contribute to the project
 
