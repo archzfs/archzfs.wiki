@@ -1,5 +1,9 @@
 Welcome to the ArchZFS wiki!
 
+## ArchZFS News
+
+For users configured prior to 2025-06-19, you may need to [update your package repository URL](#using-the-repository)
+
 ## Reporting an issue
 
 To report an issue, please see these [instructions](https://github.com/archzfs/archzfs/wiki/Reporting-an-Issue).
