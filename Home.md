@@ -1,105 +1,107 @@
-Welcome to the ArchZFS wiki!
+# ArchZFS
 
-## ArchZFS News
+ArchZFS provides ZFS packages for Arch Linux. It is an independent community
+project and is not endorsed by Arch Linux or OpenZFS.
 
-For users configured prior to 2025-06-19, you may need to [update your package repository URL](#using-the-repository)
+> [!IMPORTANT]
+> The supported public repository is hosted in the
+> [`archzfs/archzfs` GitHub release](https://github.com/archzfs/archzfs/releases/tag/experimental).
+> The older `archzfs.com` repository is legacy and should not be used for
+> current package updates.
 
-## Reporting an issue
+## News
 
-To report an issue, please see these [instructions](https://github.com/archzfs/archzfs/wiki/Reporting-an-Issue).
+Users configured before 2025-06-19 may need to
+[update the package repository URL](#using-the-repository).
 
-## The package repository
+## Packages
 
-This repository is **not** endorsed by either Arch Linux or OpenZFS projects. In Arch Linux terms, it is referred to as an “[unofficial user repository](https://wiki.archlinux.org/index.php/Unofficial_user_repositories)”.
+The current repository publishes:
 
-### Included package groups
+- `zfs-utils`, the shared userspace utilities.
+- `zfs-dkms`, which builds modules locally for installed kernels.
+- `zfs-linux`, `zfs-linux-lts`, `zfs-linux-hardened`, and `zfs-linux-zen`,
+  prebuilt for exact versions of the corresponding official Arch kernels.
+- Matching headers and debug packages produced by those package bases.
 
-The ArchZFS repository includes the following package groups that target a particular kernel.
+Git and release-candidate variants remain in the source tree but are not part of
+the current public release.
 
-You can install multiple of these groups side by side, but you can't mix “git” and “non-git” versions.
+### Kernel Compatibility
 
-* **archzfs-linux**
+Kernel-specific packages depend on the exact Arch kernel version for which they
+were built. Arch kernels can advance beyond the range supported by the latest
+released OpenZFS, temporarily preventing an upgrade of that kernel family. A
+successful module build is not by itself proof that the combination is inside
+the support range declared by OpenZFS.
 
-  The default kernel for Arch Linux and latest stable OpenZFS. Use this if you are concerned about ZFS stability.
+The LTS kernel often remains compatible longer. `zfs-dkms` is another option,
+but it builds modules on the user's system and does not make an unsupported
+kernel/OpenZFS combination supported.
 
-  ***WARNING***
+Avoid partial upgrades. If a compatible kernel must be retained, use an existing
+Pacman cache or obtain the exact official package and signature from the Arch
+Linux Archive.
 
-  While this is the best option for most people, occasionally the OpenZFS project gets behind on stable support for the latest Linux Kernel release. This means that if Linux 4.15 is released to core, but the latest stable release of OpenZFS does not support Linux 4.15, it is not possible to perform a system update. Sometimes it can take a few days, a few weeks, or a month to release a new stable version of OpenZFS. If you happen miss to upgrade a more recent OpenZFS supported version, and the latest stable is ahead of the OpenZFS supported one, [there's a solution](https://end.re/archzfs-kernels) to upgrade to the latest OpenZFS supported kernel without digging up the matching kernel packages from Arch Linux Archive.
+## Using the Repository
 
-  Some users just wait for a new stable OpenZFS version. It is possible to tell pacman to ignore updates to the linux package in `/etc/pacman.conf` and keep the system up-to-date, minus the kernel. Other users don't like having a system that is not completely up-to-date. The archzfs project has packages for users of all types!
+The repository database and packages are signed with the ArchZFS release key:
 
-* **archzfs-linux-git**
-
-  ***NOTICE***: These packages are currently not provided (summer 2025).
-
-  The for Arch Linux with OpenZFS being built from the latest git commit for ZFS and SPL. Use this if feature is required from OpenZFS that is not included in the latest stable release of OpenZFS, or if the current stable OpenZFS version does not support the Linux version that is in core.
-
-  ***WARNING***
-
-  The packages with "git" in the names in the archzfs repo build from the master branches of the ZFS and SPL repositories of the OpenZFS project. *This does result in some risk that a system may become unstable due to unknown bugs.* However, every commit that makes it into the master branch in these projects has been regression tested, so there is some comfort in knowing that. In the future, the archzfs project will run the same tests that the OpenZFS project uses after packages are built for reduced risk.
-
-* **archzfs-linux-lts** and **archzfs-linux-lts-git**
-
-  ***NOTICE***: The `-git` packages are currently not provided (summer 2025).
-
-  Support for the lts Linux Kernel packages.
-
-* **archzfs-linux-hardened** and **archzfs-linux-hardened-git**
-
-  ***NOTICE***: The `-git` packages are currently not provided (summer 2025).
-
-  Support for the linux-hardened kernel.
-
-* **archzfs-linux-zen** and **archzfs-linux-zen-git**
-
-  ***NOTICE***: The `-git` packages are currently not provided (summer 2025).
-
-  Support for the linux-zen kernel packages in extra. See https://github.com/zen-kernel/zen-kernel/issues/30 for provide features of the linux-zen kernel.
-
-* **archzfs-dkms** and **archzfs-dkms-git**
-
-  ***NOTICE***: The `-git` packages are currently not provided (summer 2025).
-
-  These packages support all kernels, but need to be automatically rebuilt on every kernel update on the users machine. This can increase the time it takes to update a system. Use this package if switching kernels often.
-
-## Using the repository
-
-### Without PGP verification
-
-The repository and the packages in it are PGP signed, but the signing system is still being developed and may be subject to change. Until this is finalized, one way to use the repo is with signature validation turned off.
-
-Add the following to `/etc/pacman.conf`:
-```ini
-[archzfs]
-# TODO: Change this to `Required` once it's announced that the signing system is finalized.
-SigLevel = Never
-Server = https://github.com/archzfs/archzfs/releases/download/experimental
+```text
+3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
 ```
 
-### With PGP verification
+Review the full fingerprint before choosing to trust it, then initialize the
+Pacman keyring, retrieve the key, and locally sign it:
 
-Add the following to `/etc/pacman.conf`:
+```sh
+pacman-key --init
+pacman-key --recv-keys 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
+pacman-key --lsign-key 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
+```
+
+Add the repository to `/etc/pacman.conf`:
+
 ```ini
 [archzfs]
 SigLevel = Required
 Server = https://github.com/archzfs/archzfs/releases/download/experimental
 ```
 
-Import the current ArchZFS signing key and sign it locally:
-```
-# pacman-key --init
-# pacman-key --recv-keys 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
-# pacman-key --lsign-key 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
-```
+The current public Pacman repository is published through the fixed-name
+`experimental` release. Despite the name, it currently packages the released
+OpenZFS version selected by ArchZFS and attempts to track current official Arch
+kernel packages. OpenZFS updates require a maintainer version and hash update.
+If a newer kernel cannot be built with the configured OpenZFS release, that
+kernel family retains its previous signed package until compatible OpenZFS code
+is available. Package versions may therefore temporarily lag the latest
+OpenZFS or Arch kernel release. Check that matching ArchZFS packages are
+available before upgrading a kernel-specific installation.
+
+An installable `archzfs-keyring` package is planned but is not currently part of
+the production repository. Do not disable signature verification in place of
+reviewing and importing the current release key.
 
 ### Mirrors
 
-Since GitHub is reasonably reliable and has extensive CDN on its own, currently no mirrors are provided or planned. If you still would like to host a mirror, please drop a message in the [discussions](https://github.com/orgs/archzfs/discussions).
+The GitHub release URL above is the authoritative current source. A public
+mirror is hosted by the
+[Computer-Assisted Research and Teaching Laboratory](https://cart.uni-plovdiv.net/)
+at the [University of Plovdiv](https://uni-plovdiv.bg/), but its replacement
+synchronization tooling is unfinished and not deployed. The mirror is not
+currently refreshed automatically and must not be assumed current.
 
-## Contribute to the project
+## Getting Help and Contributing
 
-TBD
+- Search and report reproducible package or repository problems in the
+  [main issue tracker](https://github.com/archzfs/archzfs/issues).
+- Use [ArchZFS Discussions](https://github.com/orgs/archzfs/discussions) for
+  broader support questions and proposals.
+- Read the organization-wide
+  [contribution guide](https://github.com/archzfs/.github/blob/main/CONTRIBUTING.md)
+  before choosing a repository to change.
 
-## Using the test scripts
-
-TBD
+The old Packer/QEMU scripts under `testing/` are historical, destructive, and
+incomplete. The current GitHub Actions checks build packages but do not yet run
+a full OpenZFS runtime or data-integrity suite. See the [Testing](Testing) page
+for the current boundary.

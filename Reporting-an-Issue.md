@@ -1,46 +1,35 @@
-## Guidelines
+# Reporting an Issue
 
-### When to create an issue
+Use the [`archzfs/archzfs` issue tracker](https://github.com/archzfs/archzfs/issues)
+for reproducible problems with current ArchZFS packages, package generation, or
+the GitHub-hosted Pacman repository.
 
-* Your problem has not already been reported!
+Before opening an issue:
 
-* The packages are out of date
+1. Update repository metadata and confirm that the problem still occurs with the
+   current GitHub release rather than the legacy `archzfs.com` repository.
+2. Search existing open and recently closed issues and pull requests.
+3. Determine whether the problem belongs to ArchZFS, Arch Linux packaging, the
+   Linux kernel, or upstream OpenZFS.
+4. Do not report a kernel-specific package as out of date until the matching
+   official Arch kernel version is available from the repository source used by
+   the ArchZFS build.
 
-* Upgrading a package fails
+Include:
 
-* Booting after an update fails due to zfs init scripts
+- Exact ArchZFS, OpenZFS, kernel, and package versions.
+- Whether the prebuilt kernel package or `zfs-dkms` is installed.
+- The configured ArchZFS server URL and signature policy.
+- Steps to reproduce the problem and complete relevant command output.
+- Links to related Arch Linux or OpenZFS reports when the root cause may be
+  upstream.
+- Recent package-manager, DKMS, initcpio, module-loading, or workflow logs as
+  appropriate, with secrets and unrelated personal information removed.
 
-* An upstream bug is causing a problem in Arch Linux
+Use [ArchZFS Discussions](https://github.com/orgs/archzfs/discussions) for broad
+support questions, design proposals, or topics that are not yet actionable bug
+reports.
 
-### How write an issue
-
-1. Clearly state the problem
-1. Show steps that resulted in the problem
-1. If a bug in OpenZFS is causing a problem in Arch, provide the upstream github issue in the archzfs issue description.
-1. Be ready to provide more details
-   
-   If the author of the issue does not respond to requests for more information, and no other users have reported similar problems, the issue will be closed.
-
-## Labels
- 
-Labels will be added to issues and pull requests by the project maintainers.
-
-The label design has been copied from the Rust project in Github.
-
-Labels begin with an alphabetical character indicating one of the following:
-
-* `C` is for Code
-
-  This issue indicates a change or problem with the build scripts
-
-* `E` is for Experience 
-
-  The level of experience with the project needed to complete the issue.
-
-* `P` is for Priority
-
-  The priority of the issue within the project.
-
-* `S`: Status
-
-  The status of the issue. I.e., it's current state.
+Maintainers may request more information or close reports that cannot be
+reproduced. The old letter-prefixed label taxonomy documented on this page is no
+longer the current issue workflow.

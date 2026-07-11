@@ -1,37 +1,66 @@
-## Prerequisites
-1. install [clean-chroot-manager](https://aur.archlinux.org/packages/clean-chroot-manager/)<sup>aur</sup>
-2. Edit `~/.config/clean-chroot-manager.conf` and set `CHROOTPATH64` to a valid path (run `ccm64 p` as root to generate a basic config file)
-3. Clone this repository
-```
-$ git clone https://github.com/archzfs/archzfs.git
-$ cd archzfs
-```
-4. Edit `conf.sh` and update at least `makepkg_nonpriv_user`
-## Building
-To build any of the available zfs packages, you have to build the utils packages first. 
-```
-# ./build.sh utils update make
-# ./build.sh utils make
-```
-You can now build modules for one of the available kernels
-```
-# ./build.sh std update
-# ./build.sh std make
-```
-Available kernel configs:
-* **std**: default linux kernel
-* **lts**: linux-lts 
-* **hardened**: linux-hardened 
-* **zen**: linux-zen
-* **vfio**: linux-vfio
-* **dkms**: dkms packages
+# Building ArchZFS
 
-If everything worked, the build packages are now in `packages/<kernel>`
+> [!WARNING]
+> The production-equivalent build is privileged, uses nested clean chroots,
+> requires network access, and can change ownership and generated files in the
+> mounted checkout. It is not a lightweight test command.
 
-## Combining commands
-You can combine multiple calls of `build.sh`:
+Run all repository scripts from the repository root. Package files under
+`packages/` are generated Git submodule worktrees; change `conf.sh`, kernel
+definitions under `src/kernels/`, or templates under `src/zfs*` instead of
+editing generated PKGBUILDs as the source of truth.
+
+## Container Build
+
+The closest local equivalent to the current GitHub Actions build is:
+
+```sh
+docker build -t archzfs-builder build-container
+docker run -e FAILOVER_RELEASE_NAME --privileged --rm \
+  -v "$(pwd):/src" archzfs-builder
 ```
-# ./build.sh utils std lts update make
+
+Production additionally supplies signing material through the GitHub `Release`
+environment. Never place private signing material in local commands, logs, or
+commits.
+
+## Direct Build
+
+Direct `build.sh` use requires root, Arch package tooling,
+[`clean-chroot-manager`](https://aur.archlinux.org/packages/clean-chroot-manager/),
+network access, and the non-root account configured by `makepkg_nonpriv_user` in
+`conf.sh`.
+
+Initialize package submodules and configure `clean-chroot-manager` with a valid
+`CHROOTPATH`; current releases use the `ccm` command, not the old `ccm64` name.
+For example, `ccm p` prepares the clean chroot.
+
+Generate and build utilities first:
+
+```sh
+sudo bash build.sh utils update make
 ```
-This will create the PKGBUILDS and build the utils, linux and linux-lts package in one command.
-To build all available packages you can use `./build.sh all update make`
+
+Then build DKMS or a kernel family:
+
+```sh
+sudo bash build.sh dkms update make
+sudo bash build.sh std update make
+sudo bash build.sh lts update make
+```
+
+Common modes are:
+
+- `utils`: userspace utilities.
+- `dkms`: DKMS package.
+- `std`: standard `linux` kernel.
+- `lts`: `linux-lts` kernel.
+- `hardened`: `linux-hardened` kernel.
+- `zen`: `linux-zen` kernel.
+
+`all` excludes `iso` and `vfio`. The `-s` option skips Git and release-candidate
+variants and matches the stable-version package generation used by current CI.
+
+Although listed by `build.sh --help`, `test` and `update-test` have no execution
+path and must not be reported as validation. See the [Testing](Testing) page for
+the current test boundary.

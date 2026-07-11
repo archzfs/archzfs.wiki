@@ -1,17 +1,31 @@
-## Testing aparatus
+# Testing
 
-### On Pull Requests
+## Current GitHub Actions Boundary
 
-* TBD
+The pull-request workflow builds stable-version package recipes in the same
+privileged container used by the release path and updates a mutable `testing`
+prerelease when repository permissions allow. This validates package generation
+and clean-chroot builds.
 
-### Manually
+It does not currently run a full OpenZFS runtime, boot, upgrade, or
+data-integrity suite. A successful package build must not be described as full
+filesystem validation.
 
-* TBD
+Release-infrastructure changes may require validation in the separate
+`archzfs-testing` fork because normal pull-request credentials cannot safely
+exercise release creation, replacement, deletion, and tag movement. Its
+releases are staging artifacts, not end-user repositories.
 
-## Prerequisites
+## Historical VM Harness
 
-1. Setup libvirt
+The scripts under `testing/` require root, KVM/QEMU, old Packer integration,
+hard-coded NFS resources, and other environment-specific dependencies. Guest
+setup erases `/dev/vda`, and the acceptance checks are unfinished.
 
-## Using test.sh
+Do not run `testing/test.sh` on an unreviewed environment or cite it as the
+current CI-equivalent test command. The material remains in the repository for
+historical reference pending a separate investigation and replacement design.
 
-1. TBD
+For shell-only changes, run `bash -n` on changed Bash scripts and
+`git diff --check` at minimum. Changes to the initcpio hook also require an
+ash-compatible parse check rather than Bash validation alone.

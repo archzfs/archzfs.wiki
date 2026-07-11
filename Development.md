@@ -1,34 +1,34 @@
-## Testing the init scripts
+# Development
 
-The initscripts are hooks used by mkinitcpio to load the zfs filesystem at boot in the ramdisk.
+> [!NOTE]
+> The previous contents of this page described the old `repo.sh` and
+> Packer/QEMU workflow. That path is historical, destructive, and incomplete.
+> Current production builds and publishes through GitHub Actions.
 
-### Using test.sh
+Read the main repository's architecture and agent guidance before changing
+package generation, release workflows, signing, failover, or generated package
+repositories:
 
-1. Build the packages containing the changed initscripts.
+- [Architecture](https://github.com/archzfs/archzfs/blob/master/docs/architecture.md)
+- [Agent instructions](https://github.com/archzfs/archzfs/blob/master/AGENTS.md)
+- [Organization contribution guide](https://github.com/archzfs/.github/blob/main/CONTRIBUTING.md)
 
-   The `-U` flag can be passed to keep the sums for the initscript in-sync with conf.sh so builds don't fail.
+Release-infrastructure changes should be validated in the disposable
+`archzfs-testing` fork before a production pull request. The staging repository
+is for CI behavior and release mutation, not an end-user package channel.
 
-1. Use repo.sh to add the packages to the testing repository.
+## Initcpio Hooks
 
-   `# ./repo.sh lts test`
+The initcpio hook declares ash compatibility. Bash syntax checks alone are not
+sufficient when changing it. A focused parse check can use `dash`:
 
-1. Use test.sh to start VM with ZFS as the boot filesystem.
-
-   `# ./testing/test.sh lts-test-00-bootfs`
-   
-1. Run the vm image artifact
-
-   NOTE: Not implemented yet.
-
-   `$ ./testing/test.sh <test>`
-
-### Using dash
-
-It is possible to use the ash shell to parse the initscripts while developing,
-
+```sh
+dash
+. src/zfs-utils/zfs-utils.initcpio.hook
 ```
-# pacman -Sy dash
-$ dash
-$ . src/zfs-utils/zfs-utils.initcpio.hook
-$ run_hook
-```
+
+Running `build.sh -U` rewrites the corresponding hashes in `conf.sh`; review
+those changes as package inputs rather than incidental formatting.
+
+Do not use `repo.sh`, `push.sh`, signing commands, remote rsync, or the legacy
+VM test harness without explicit authorization and environment review.
