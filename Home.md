@@ -51,9 +51,9 @@ there.
 Current repository configuration, signing policy, release-key fingerprint, and
 key-import instructions are maintained on the rendered
 [`experimental` release page](https://github.com/archzfs/archzfs/releases/tag/experimental).
-Follow that page's current instructions for this channel. Verified use is
-presented first; any temporary choice to disable verification is an explicit
-security tradeoff rather than the default.
+Follow that page's current instructions for this channel. Disabling signature
+verification is an explicit security tradeoff rather than an equivalent trust
+configuration.
 
 The current public Pacman repository is published through the fixed-name
 `experimental` release. Despite the name, it currently packages the released
