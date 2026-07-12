@@ -20,7 +20,7 @@ releases are staging artifacts, not end-user repositories.
 
 The scripts under `testing/` require root, KVM/QEMU, old Packer integration,
 hard-coded NFS resources, and other environment-specific dependencies. Guest
-setup erases `/dev/vda`, and the acceptance checks are unfinished.
+setup wipes the test VM's `/dev/vda`, and the acceptance checks are unfinished.
 
 Do not run `testing/test.sh` on an unreviewed environment or cite it as the
 current CI-equivalent test command. The material remains in the repository for

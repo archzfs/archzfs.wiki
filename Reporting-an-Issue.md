@@ -31,5 +31,7 @@ support questions, design proposals, or topics that are not yet actionable bug
 reports.
 
 Maintainers may request more information or close reports that cannot be
-reproduced. The old letter-prefixed label taxonomy documented on this page is no
-longer the current issue workflow.
+reproduced. Maintainers apply both standard GitHub labels and the current
+letter-prefixed taxonomy: `C-*` for category, `E-*` for experience or effort,
+`P-*` for priority, and `S-*` for status. Consult the repository's current label
+list because available values may change.

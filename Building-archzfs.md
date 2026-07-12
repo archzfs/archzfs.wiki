@@ -5,10 +5,11 @@
 > requires network access, and can change ownership and generated files in the
 > mounted checkout. It is not a lightweight test command.
 
-Run all repository scripts from the repository root. Package files under
-`packages/` are generated Git submodule worktrees; change `conf.sh`, kernel
-definitions under `src/kernels/`, or templates under `src/zfs*` instead of
-editing generated PKGBUILDs as the source of truth.
+Run all repository scripts from the repository root. Paths under
+`packages/*/*` are Git submodules. Once initialized, their worktrees contain
+generated package repositories; do not treat their PKGBUILDs as the source of
+truth. Change `conf.sh`, definitions under `src/kernels/`, or templates under
+`src/zfs*` instead.
 
 ## Container Build
 

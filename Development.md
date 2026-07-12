@@ -5,6 +5,13 @@
 > Packer/QEMU workflow. That path is historical, destructive, and incomplete.
 > Current production builds and publishes through GitHub Actions.
 
+> [!NOTE]
+> The architecture and agent links below depend on
+> [archzfs/archzfs#644](https://github.com/archzfs/archzfs/pull/644), and the
+> contribution guide depends on
+> [archzfs/.github#1](https://github.com/archzfs/.github/pull/1). Their final URLs
+> will remain unavailable until those pull requests merge.
+
 Read the main repository's architecture and agent guidance before changing
 package generation, release workflows, signing, failover, or generated package
 repositories:

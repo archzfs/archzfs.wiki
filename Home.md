@@ -39,48 +39,36 @@ The LTS kernel often remains compatible longer. `zfs-dkms` is another option,
 but it builds modules on the user's system and does not make an unsupported
 kernel/OpenZFS combination supported.
 
-Avoid partial upgrades. If a compatible kernel must be retained, use an existing
-Pacman cache or obtain the exact official package and signature from the Arch
-Linux Archive.
+Avoid partial upgrades. If a compatible kernel must be retained or restored,
+follow the ArchWiki's
+[Downgrading packages](https://wiki.archlinux.org/title/Downgrading_packages)
+guidance and keep the kernel, matching headers, and affected kernel modules at
+compatible versions. Use the Pacman cache or Arch Linux Archive as described
+there.
 
 ## Using the Repository
 
-The repository database and packages are signed with the ArchZFS release key:
-
-```text
-3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
-```
-
-Review the full fingerprint before choosing to trust it, then initialize the
-Pacman keyring, retrieve the key, and locally sign it:
-
-```sh
-pacman-key --init
-pacman-key --recv-keys 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
-pacman-key --lsign-key 3A9917BF0DED5C13F69AC68FABEC0A1208037BE9
-```
-
-Add the repository to `/etc/pacman.conf`:
-
-```ini
-[archzfs]
-SigLevel = Required
-Server = https://github.com/archzfs/archzfs/releases/download/experimental
-```
+Current repository configuration, signing policy, release-key fingerprint, and
+key-import instructions are maintained on the rendered
+[`experimental` release page](https://github.com/archzfs/archzfs/releases/tag/experimental).
+Follow that page's current instructions for this channel. Verified use is
+presented first; any temporary choice to disable verification is an explicit
+security tradeoff rather than the default.
 
 The current public Pacman repository is published through the fixed-name
 `experimental` release. Despite the name, it currently packages the released
 OpenZFS version selected by ArchZFS and attempts to track current official Arch
 kernel packages. OpenZFS updates require a maintainer version and hash update.
-If a newer kernel cannot be built with the configured OpenZFS release, that
-kernel family retains its previous signed package until compatible OpenZFS code
-is available. Package versions may therefore temporarily lag the latest
-OpenZFS or Arch kernel release. Check that matching ArchZFS packages are
-available before upgrading a kernel-specific installation.
+If a kernel-module build fails, the release workflow attempts to reuse a
+matching signed ArchZFS module package from the `failover` release. That fallback
+is not guaranteed and does not retain or distribute the corresponding official
+Arch kernel and headers. Package versions may therefore lag, or a matching
+package may be unavailable. Check the release assets before upgrading a
+kernel-specific installation.
 
 An installable `archzfs-keyring` package is planned but is not currently part of
-the production repository. Do not disable signature verification in place of
-reviewing and importing the current release key.
+the production repository. The release page describes the current manual trust
+procedure and the implications of using the repository without verification.
 
 ### Mirrors
 
@@ -92,6 +80,11 @@ synchronization tooling is unfinished and not deployed. The mirror is not
 currently refreshed automatically and must not be assumed current.
 
 ## Getting Help and Contributing
+
+> [!NOTE]
+> The contribution guide below is proposed in
+> [archzfs/.github#1](https://github.com/archzfs/.github/pull/1) and will remain
+> unavailable at its final URL until that pull request merges.
 
 - Search and report reproducible package or repository problems in the
   [main issue tracker](https://github.com/archzfs/archzfs/issues).
