@@ -66,9 +66,10 @@ Arch kernel and headers. Package versions may therefore lag, or a matching
 package may be unavailable. Check the release assets before upgrading a
 kernel-specific installation.
 
-An installable `archzfs-keyring` package is planned but is not currently part of
-the production repository. The release page describes the current manual trust
-procedure and the implications of using the repository without verification.
+An installable
+[`archzfs-keyring`](https://github.com/archzfs/archzfs-keyring) package is in
+development. The release page describes the current manual trust procedure and
+the implications of using the repository without verification.
 
 ### Mirrors
 
