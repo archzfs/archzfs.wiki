@@ -82,11 +82,6 @@ currently refreshed automatically and must not be assumed current.
 
 ## Getting Help and Contributing
 
-> [!NOTE]
-> The contribution guide below is proposed in
-> [archzfs/.github#1](https://github.com/archzfs/.github/pull/1) and will remain
-> unavailable at its final URL until that pull request merges.
-
 - Search and report reproducible package or repository problems in the
   [main issue tracker](https://github.com/archzfs/archzfs/issues).
 - Use [ArchZFS Discussions](https://github.com/orgs/archzfs/discussions) for
