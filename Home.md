@@ -19,6 +19,8 @@ Users configured before 2025-06-19 may need to
 The current repository publishes:
 
 - `zfs-utils`, the shared userspace utilities.
+- `zfs-tests`, optional destructive test infrastructure intended only for
+  disposable test systems.
 - `zfs-dkms`, which builds modules locally for installed kernels.
 - `zfs-linux`, `zfs-linux-lts`, `zfs-linux-hardened`, and `zfs-linux-zen`,
   prebuilt for exact versions of the corresponding official Arch kernels.
