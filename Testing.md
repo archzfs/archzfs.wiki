@@ -3,9 +3,11 @@
 ## Current GitHub Actions Boundary
 
 The pull-request workflow builds stable-version package recipes in the same
-privileged container used by the release path and updates a mutable `testing`
-prerelease when repository permissions allow. This validates package generation
-and clean-chroot builds.
+privileged container used by the release path and stores the resulting unsigned
+repository as a short-lived workflow artifact. It uses a read-only repository
+token, so external-fork workflows approved under repository policy can receive
+the same package-generation and clean-chroot build validation as pull requests
+from organization branches.
 
 It does not currently run a full OpenZFS runtime, boot, upgrade, or
 data-integrity suite. A successful package build must not be described as full
