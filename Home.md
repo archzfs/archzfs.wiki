@@ -29,17 +29,6 @@ The current repository publishes:
 Git and release-candidate variants remain in the source tree but are not part of
 the current public release.
 
-### Optional TPM2-Assisted Unlock
-
-Native-encrypted ZFS roots can use the standard ZFS key-loading methods,
-including interactive passphrase prompts and key files. The `zfs-utils` package
-also ships an optional TPM2-assisted provider example for systems that require
-unattended restarts. It is disabled by default and preserves the normal
-key-loading fallback.
-
-See [TPM2-assisted ZFS root unlock](TPM2-assisted-ZFS-root-unlock) for setup,
-security, and recovery guidance.
-
 ### Kernel Compatibility
 
 Kernel-specific packages depend on the exact Arch kernel version for which they
@@ -58,6 +47,17 @@ follow the ArchWiki's
 guidance and keep the kernel, matching headers, and affected kernel modules at
 compatible versions. Use the Pacman cache or Arch Linux Archive as described
 there.
+
+### Optional TPM2-Assisted Unlock
+
+Native-encrypted ZFS roots can use the standard ZFS key-loading methods,
+including interactive passphrase prompts and key files. The `zfs-utils` package
+also ships an optional TPM2-assisted provider example for systems that require
+unattended restarts. It is disabled by default and preserves the normal
+key-loading fallback.
+
+See [TPM2-assisted ZFS root unlock](TPM2-assisted-ZFS-root-unlock) for setup,
+security, and recovery guidance.
 
 ## Using the Repository
 
