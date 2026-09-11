@@ -1,5 +1,3 @@
-# TPM2-Assisted ZFS Root Unlock
-
 Native-encrypted ZFS roots can use the standard ZFS key-loading methods,
 including interactive passphrase prompts and key files.
 
