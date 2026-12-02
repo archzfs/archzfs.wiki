@@ -17,9 +17,11 @@ The closest local equivalent to the current GitHub Actions build is:
 
 ```sh
 docker build -t archzfs-builder build-container
-docker run -e FAILOVER_RELEASE_NAME --privileged --rm \
+docker run -e FAILOVER_RELEASE_NAME=failover --privileged --rm \
   -v "$(pwd):/src" archzfs-builder
 ```
+
+The unsigned packages and Pacman database are written to `repo/`. To require all kernel flavours to compile locally, pass `-e FAILOVER_RELEASE_NAME=`.
 
 Production additionally supplies signing material through the GitHub `Release`
 environment. Never place private signing material in local commands, logs, or
@@ -27,27 +29,23 @@ commits.
 
 ## Direct Build
 
-Direct `build.sh` use requires root, Arch package tooling,
-[`clean-chroot-manager`](https://aur.archlinux.org/packages/clean-chroot-manager/),
-network access, and the non-root account configured by `makepkg_nonpriv_user` in
-`conf.sh`.
-
-Initialize package submodules and configure `clean-chroot-manager` with a valid
-`CHROOTPATH`; current releases use the `ccm` command, not the old `ccm64` name.
-For example, `ccm p` prepares the clean chroot.
+For direct builds on Arch, install `devtools` and configure the non-root build
+account named in `conf.sh`. Run the following commands as root through sudo.
+The first build creates a base chroot under `/var/lib/archbuild/archzfs`.
+Each package builds in a clean working copy.
 
 Generate and build utilities first:
 
 ```sh
-sudo bash build.sh utils update make
+sudo bash build.sh -s utils update make
 ```
 
 Then build DKMS or a kernel family:
 
 ```sh
-sudo bash build.sh dkms update make
-sudo bash build.sh std update make
-sudo bash build.sh lts update make
+sudo bash build.sh -s dkms update make
+sudo bash build.sh -s std update make
+sudo bash build.sh -s lts update make
 ```
 
 Common modes are:
